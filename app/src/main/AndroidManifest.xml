@@ -50,6 +50,11 @@
             android:name="com.amap.api.v2.apikey"
             android:value="47c170f3e9ffb34a8edb5158a2f3c508" />
 
+        <activity
+            android:name=".amdp.TextQrActivity"
+            android:exported="false"
+            android:label="@string/amdp_qr_title" />
+
         <!-- 主页面 -->
         <activity
             android:name=".MainActivity"

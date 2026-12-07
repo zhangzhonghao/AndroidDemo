@@ -1,9 +1,13 @@
 package com.example.androiddemo;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
+
+import androidx.annotation.IdRes;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.androiddemo.amdp.TextQrActivity;
 
 import com.example.androiddemo.location.LocationGpsActivity;
 import com.example.androiddemo.location.LocationGeofenceActivity;
@@ -40,83 +44,43 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        bindFeatureEntries();
     }
 
-    public void onFeatureClick(View view) {
-        Intent intent = null;
-        int id = view.getId();
+    private void bindFeatureEntries() {
+        bindFeature(R.id.btn_amdp_qr, TextQrActivity.class);
+        bindFeature(R.id.btn_location_gps, LocationGpsActivity.class);
+        bindFeature(R.id.btn_location_geofence, LocationGeofenceActivity.class);
+        bindFeature(R.id.btn_location_distance, LocationDistanceActivity.class);
+        bindFeature(R.id.btn_location_map, LocationMapActivity.class);
+        bindFeature(R.id.btn_location_navigation, LocationNavigationActivity.class);
+        bindFeature(R.id.btn_ai_voice, AiChatApiActivity.class);
+        bindFeature(R.id.btn_ai_voice_sdk, AiChatActivity.class);
+        bindFeature(R.id.btn_ai_pet, PetActivity.class);
+        bindFeature(R.id.btn_ai_image_gen, AilImageGenActivity.class);
+        bindFeature(R.id.btn_ai_tts, AiTtsActivity.class);
+        bindFeature(R.id.btn_ai_vision, AiVisionActivity.class);
+        bindFeature(R.id.btn_ai_code, AiCodeActivity.class);
+        bindFeature(R.id.btn_ai_smart_qa, SmartQaActivity.class);
+        bindFeature(R.id.btn_ui_bottom_nav_foldable, BottomNavFoldableActivity.class);
+        bindFeature(R.id.btn_life_service, LifeServiceHomeActivity.class);
+        bindFeature(R.id.btn_health, HealthHomeActivity.class);
+        bindFeature(R.id.btn_game, GameHomeActivity.class);
+        bindFeature(R.id.btn_sensor, SensorHomeActivity.class);
+        bindFeature(R.id.btn_efficiency, EfficiencyHomeActivity.class);
+        bindFeature(R.id.btn_finance, FinanceHomeActivity.class);
+        bindFeature(R.id.btn_tools, ToolsHomeActivity.class);
+        bindFeature(R.id.btn_basic_tools, BasicToolsHomeActivity.class);
+        bindFeature(R.id.btn_trace_custom, CustomTraceActivity.class);
+        bindFeature(R.id.btn_trace_crash, CrashTraceActivity.class);
+        bindFeature(R.id.btn_trace_white_screen, WhiteScreenTraceActivity.class);
+        bindFeature(R.id.btn_trace_lag, LagTraceActivity.class);
+        bindFeature(R.id.btn_trace_performance, PerformanceTraceActivity.class);
+        bindFeature(R.id.btn_security_center, SecurityHomeActivity.class);
+    }
 
-        // 定位
-        if (id == R.id.btn_location_gps) {
-            intent = new Intent(this, LocationGpsActivity.class);
-        } else if (id == R.id.btn_location_geofence) {
-            intent = new Intent(this, LocationGeofenceActivity.class);
-        } else if (id == R.id.btn_location_distance) {
-            intent = new Intent(this, LocationDistanceActivity.class);
-        } else if (id == R.id.btn_location_map) {
-            intent = new Intent(this, LocationMapActivity.class);
-        } else if (id == R.id.btn_location_navigation) {
-            intent = new Intent(this, LocationNavigationActivity.class);
-        }
-        // AI
-        else if (id == R.id.btn_ai_voice) {
-            intent = new Intent(this, AiChatApiActivity.class);
-        } else if (id == R.id.btn_ai_voice_sdk) {
-            intent = new Intent(this, AiChatActivity.class);
-        } else if (id == R.id.btn_ai_pet) {
-            intent = new Intent(this, PetActivity.class);
-        } else if (id == R.id.btn_ai_image_gen) {
-            intent = new Intent(this, AilImageGenActivity.class);
-        } else if (id == R.id.btn_ai_tts) {
-            intent = new Intent(this, AiTtsActivity.class);
-        } else if (id == R.id.btn_ai_vision) {
-            intent = new Intent(this, AiVisionActivity.class);
-        } else if (id == R.id.btn_ai_code) {
-            intent = new Intent(this, AiCodeActivity.class);
-        } else if (id == R.id.btn_ai_smart_qa) {
-            intent = new Intent(this, SmartQaActivity.class);
-        }
-        // UI
-        else if (id == R.id.btn_ui_bottom_nav_foldable) {
-            intent = new Intent(this, BottomNavFoldableActivity.class);
-        }
-        // 7个分类首页
-        else if (id == R.id.btn_life_service) {
-            intent = new Intent(this, LifeServiceHomeActivity.class);
-        } else if (id == R.id.btn_health) {
-            intent = new Intent(this, HealthHomeActivity.class);
-        } else if (id == R.id.btn_game) {
-            intent = new Intent(this, GameHomeActivity.class);
-        } else if (id == R.id.btn_sensor) {
-            intent = new Intent(this, SensorHomeActivity.class);
-        } else if (id == R.id.btn_efficiency) {
-            intent = new Intent(this, EfficiencyHomeActivity.class);
-        } else if (id == R.id.btn_finance) {
-            intent = new Intent(this, FinanceHomeActivity.class);
-        } else if (id == R.id.btn_tools) {
-            intent = new Intent(this, ToolsHomeActivity.class);
-        } else if (id == R.id.btn_basic_tools) {
-            intent = new Intent(this, BasicToolsHomeActivity.class);
-        }
-        // 埋点
-        else if (id == R.id.btn_trace_custom) {
-            intent = new Intent(this, CustomTraceActivity.class);
-        } else if (id == R.id.btn_trace_crash) {
-            intent = new Intent(this, CrashTraceActivity.class);
-        } else if (id == R.id.btn_trace_white_screen) {
-            intent = new Intent(this, WhiteScreenTraceActivity.class);
-        } else if (id == R.id.btn_trace_lag) {
-            intent = new Intent(this, LagTraceActivity.class);
-        } else if (id == R.id.btn_trace_performance) {
-            intent = new Intent(this, PerformanceTraceActivity.class);
-        }
-        // 安全中心
-        else if (id == R.id.btn_security_center) {
-            intent = new Intent(this, SecurityHomeActivity.class);
-        }
-
-        if (intent != null) {
-            startActivity(intent);
-        }
+    private void bindFeature(@IdRes int buttonId, Class<? extends Activity> destination) {
+        findViewById(buttonId).setOnClickListener(
+                view -> startActivity(new Intent(this, destination)));
     }
 }

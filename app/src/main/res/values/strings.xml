@@ -3,4 +3,11 @@
     <string name="category_ui">UI组件</string>
     <string name="category_ai">AI</string>
     <string name="category_network">网络通信</string>
+    <string name="category_amdp">amdp</string>
+    <string name="amdp_qr_title">二维码生成</string>
+    <string name="amdp_qr_input_hint">请输入文本</string>
+    <string name="amdp_qr_generate">生成</string>
+    <string name="amdp_qr_generating">生成中…</string>
+    <string name="amdp_qr_image_description">生成的二维码</string>
+    <string name="amdp_qr_back">返回</string>
 </resources>
