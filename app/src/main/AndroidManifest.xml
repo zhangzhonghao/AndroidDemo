@@ -5,6 +5,7 @@
     <!-- 定位权限 -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <!-- 录音权限 -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- 网络权限 -->
@@ -16,8 +17,10 @@
         android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <!-- 番茄钟权限 -->
+    <!-- 番茄钟与后台信标监听前台服务权限 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- WiFi 权限 -->
@@ -27,6 +30,19 @@
     <uses-permission android:name="android.permission.NFC" />
     <uses-feature
         android:name="android.hardware.nfc"
+        android:required="false" />
+    <!-- 蓝牙与 BLE 信标权限 -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
         android:required="false" />
 
     <queries>
@@ -54,6 +70,34 @@
             android:name=".amdp.TextQrActivity"
             android:exported="false"
             android:label="@string/amdp_qr_title" />
+
+        <!-- IOT -->
+        <activity
+            android:name=".iot.NfcScanActivity"
+            android:exported="false"
+            android:label="@string/iot_nfc_scan_title" />
+        <activity
+            android:name=".iot.BeaconCreateActivity"
+            android:exported="false"
+            android:label="@string/iot_beacon_create_title" />
+        <activity
+            android:name=".iot.BeaconScanActivity"
+            android:exported="false"
+            android:label="@string/iot_beacon_scan_title"
+            android:launchMode="singleTop" />
+
+        <receiver
+            android:name=".iot.BeaconWakeupReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.example.androiddemo.iot.ACTION_BEACON_WAKEUP_SCAN" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".iot.BeaconMonitorService"
+            android:exported="false"
+            android:foregroundServiceType="location|connectedDevice" />
 
         <!-- 主页面 -->
         <activity

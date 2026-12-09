@@ -8,6 +8,9 @@ import androidx.annotation.IdRes;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.androiddemo.amdp.TextQrActivity;
+import com.example.androiddemo.iot.BeaconCreateActivity;
+import com.example.androiddemo.iot.BeaconScanActivity;
+import com.example.androiddemo.iot.NfcScanActivity;
 
 import com.example.androiddemo.location.LocationGpsActivity;
 import com.example.androiddemo.location.LocationGeofenceActivity;
@@ -49,6 +52,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void bindFeatureEntries() {
         bindFeature(R.id.btn_amdp_qr, TextQrActivity.class);
+        bindFeature(R.id.btn_iot_nfc_scan, NfcScanActivity.class);
+        bindFeature(R.id.btn_iot_beacon_create, BeaconCreateActivity.class);
+        bindFeature(R.id.btn_iot_beacon_scan, BeaconScanActivity.class);
         bindFeature(R.id.btn_location_gps, LocationGpsActivity.class);
         bindFeature(R.id.btn_location_geofence, LocationGeofenceActivity.class);
         bindFeature(R.id.btn_location_distance, LocationDistanceActivity.class);

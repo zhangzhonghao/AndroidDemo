@@ -10,4 +10,16 @@
     <string name="amdp_qr_generating">生成中…</string>
     <string name="amdp_qr_image_description">生成的二维码</string>
     <string name="amdp_qr_back">返回</string>
+
+    <!-- IOT -->
+    <string name="category_iot">IOT</string>
+    <string name="iot_nfc_scan_title">NFC扫描</string>
+    <string name="iot_beacon_create_title">蓝牙信标创建</string>
+    <string name="iot_beacon_scan_title">蓝牙信标扫描</string>
+    <string name="iot_beacon_start">开启蓝牙信标</string>
+    <string name="iot_beacon_stop">关闭蓝牙信标</string>
+    <string name="iot_beacon_only_filter">仅显示信标（iBeacon / Eddystone）</string>
+    <string name="iot_beacon_background_wakeup">后台信标监听与通知唤醒</string>
+    <string name="iot_beacon_test_notify">测试通知</string>
+    <string name="iot_beacon_clear">清空列表</string>
 </resources>
